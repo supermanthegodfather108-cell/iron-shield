@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101318">
+<title>IRON SHIELD</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101318;color:#fff;
+ font-family:Arial,sans-serif;padding:24px;
+}
+header{display:flex;align-items:center;gap:12px}
+.logo{font-size:35px}
+h1{letter-spacing:3px;margin:0}
+.sub{color:#9da7b5;margin-top:6px}
+.card{
+ background:#1b222c;border:1px solid #343e4b;
+ border-radius:15px;padding:20px;margin-top:24px;
+}
+.status{color:#70e6a0;font-weight:bold}
+h2{font-size:19px}
+p{color:#aeb8c5;line-height:1.5}
+button{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:#b88a35;color:white;font-size:16px;
+ font-weight:bold;margin-top:12px;
+}
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #495565;background:#101820;
+ color:white;margin-top:10px;font-size:16px;
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🛡️</div>
+ <div>
+  <h1>IRON SHIELD</h1>
+  <div class="sub">Your digital protection</div>
+ </div>
+</header>
+
+<div class="card">
+ <div class="status">● PROTECTION DASHBOARD</div>
+ <h2>Welcome, Warrior.</h2>
+ <p>Your journey towards a safer digital environment starts here.</p>
+</div>
+
+<div class="card">
+ <h2>Website Protection</h2>
+ <p>Blocked websites will appear here.</p>
+ <input id="site" placeholder="Enter website domain">
+ <button onclick="addSite()">ADD TO BLOCKLIST</button>
+ <div id="sites"></div>
+</div>
+
+<div class="card">
+ <h2>Protection Settings</h2>
+ <p>Adult content filtering: Planned</p>
+ <p>Search filtering: Planned</p>
+ <p>Image protection: Planned</p>
+ <p>Browser protection: Planned</p>
+</div>
+
+<script>
+function addSite(){
+ const field=document.getElementById('site');
+ const value=field.value.trim();
+ if(!value)return;
+ const item=document.createElement('p');
+ item.textContent='🛡️ '+value;
+ document.getElementById('sites').appendChild(item);
+ field.value='';
+}
+</script>
+</body>
+</html>
